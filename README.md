@@ -24,3 +24,12 @@
   연결된 10개**로 좁히고 구간을 36개월로 늘린 것입니다. 10개 중 3개는 3년 내내
   검색량이 관측되지 않아 "수요 없음"으로 판정됩니다.
 - 매출·점유율 수치는 `search/`와 같은 출처를 씁니다.
+
+## 11월 마감 — 개인·단체 진단
+
+`november/` — PMS 원장(Sales On the Book 11/2026)의 일자별 개인(FIT)·단체(Group) 값으로
+11월 주중을 누가 채웠는지 본 페이지.
+공개 URL: <https://huiwon7.github.io/hotelaround-report/november/>
+
+- `november/index.html` — 자체 완결형 단일 파일 (인라인 SVG 차트, 라이트/다크 대응)
+- 생성: 분석 도구 저장소의 `src/build_november_page.py`

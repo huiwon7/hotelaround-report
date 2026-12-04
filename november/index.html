@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>호텔어라운드 평창 — 11월 마감: 주중은 누가 채웠나</title>
+<style>
+:root{
+  --surface:#fcfcfb; --page:#f4f5f3; --card:#fff;
+  --ink:#0b0b0b; --ink2:#52514e; --muted:#898781;
+  --grid:#e6e5df; --baseline:#c3c2b7; --line:rgba(11,11,11,.09);
+  --brand:#1a365d; --brand2:#2d5a9e;
+  --c1:#2a78d6;      /* 계열 1 — 단일 계열 기본 */
+  --c2:#b8601f;      /* 계열 2 */
+  --peak:#0d366b;
+  --good:#006300; --bad:#c22f2f;
+}
+@media (prefers-color-scheme: dark){:root{
+  --surface:#1a1a19; --page:#0d0d0d; --card:#141413;
+  --ink:#fff; --ink2:#c3c2b7; --muted:#8f8d87;
+  --grid:#2c2c2a; --baseline:#383835; --line:rgba(255,255,255,.10);
+  --brand:#7ea3d6; --brand2:#9db8e0;
+  --c1:#3987e5; --c2:#c97f35; --peak:#cde2fb;
+  --good:#3ac23a; --bad:#e86a6a;
+}}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;color:var(--ink);
+  line-height:1.6;max-width:940px;margin:0 auto;padding:30px 22px;background:var(--page);}
+#report-content{background:var(--card);padding:30px 28px;border-radius:12px;}
+.header-bar{background:linear-gradient(135deg,#1a365d,#2d5a9e);color:#fff;padding:22px 26px;border-radius:10px;margin-bottom:20px;}
+.header-bar h1{font-size:20px;margin:0 0 4px;}
+.header-bar .sub{font-size:13px;opacity:.92;}
+.header-bar .date{font-size:11.5px;opacity:.74;margin-top:7px;}
+h2{font-size:16px;color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:6px;margin:32px 0 10px;}
+@media (prefers-color-scheme: dark){h2{border-color:var(--brand2)}}
+h3{font-size:13.5px;color:var(--brand2);margin:20px 0 8px;}
+p{font-size:13px;margin:6px 0;}
+ul.pts{margin:6px 0 10px;padding-left:17px;}
+ul.pts li{font-size:13px;color:var(--ink2);margin:3px 0;}
+ul.pts li b,ul.pts li strong{color:var(--ink);}
+.note{font-size:11.5px;color:var(--muted);}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0;}
+.stat-tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.stat-tile .lab{font-size:11px;color:var(--muted);font-weight:600;}
+.stat-tile .val{font-size:21px;font-weight:800;margin:3px 0 1px;letter-spacing:-.01em;}
+.stat-tile .prev{font-size:10.5px;color:var(--muted);}
+.stat-tile .delta{font-size:12px;font-weight:800;margin-top:4px;display:inline-block;}
+.delta.up{color:var(--good)} .delta.down{color:var(--bad)}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:13px 15px 9px;margin:10px 0;}
+.fig .cap{font-size:12.5px;color:var(--ink2);margin:0 0 5px;font-weight:600;}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media (max-width:720px){.two{grid-template-columns:1fr}}
+svg.chart{width:100%;height:auto;display:block;}
+.chart .grid{stroke:var(--grid);stroke-width:1}
+.chart .divider{stroke:var(--baseline);stroke-width:1;stroke-dasharray:3 3}
+.chart .ytick,.chart .xtick{fill:var(--muted);font-size:10px}
+.chart .xtick{font-size:9px}
+.chart .axis-unit{fill:var(--muted);font-size:9.5px}
+.chart .barval{fill:var(--ink2);font-size:10.5px;font-weight:700}
+.chart .barval.sm{font-size:9px}
+.chart .catlab{fill:var(--ink);font-size:11px;font-weight:700}
+.chart .subtick{fill:var(--muted);font-size:9px}
+.chart .monthlab{fill:var(--brand2);font-size:10.5px;font-weight:800}
+.chart .peaklab{fill:var(--peak);font-size:9px;font-weight:700}
+.chart .stackval{fill:#fff;font-size:12px;font-weight:800}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink2);margin:2px 0 4px;}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 6px;}
+th{background:var(--brand);color:#fff;padding:7px 8px;text-align:right;font-size:11.5px;font-weight:700;}
+th:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right;}
+td:first-child{text-align:left;font-weight:700}
+tbody tr:hover{background:rgba(42,120,214,.06)}
+.pm td{color:var(--muted)}
+.hl{background:rgba(42,120,214,.08)}
+.download-bar{text-align:right;margin-bottom:10px}
+.download-btn{background:var(--brand);color:#fff;border:0;border-radius:7px;padding:8px 14px;font-size:12px;cursor:pointer}
+
+.back{font-size:12px;margin:0 0 10px}.back a{color:var(--brand2)}</style></head><body>
+<div id="report-content">
+<p class="back"><a href="../">← 매출 현황 보고서(4~11월)</a></p>
+<div class="header-bar"><h1>11월 마감 — 주중은 누가 채웠나</h1><div class="sub">개인(FIT) · 단체(Group) 진단 · 관리위원회 / 경영진</div><div class="date">기준 2026년 11월 1~30일 · PMS 원장(Sales On the Book 11/2026) &nbsp;|&nbsp; 작성일 2026년 12월 4일 &nbsp;|&nbsp; 금액 V.A.T 별도</div></div>
+<h2>1. 요약</h2>
+<div class="tiles">
+<div class="stat-tile"><div class="lab">객실매출</div><div class="val">137.8백만</div><div class="prev">10월 225.6백만</div><div class="delta down">−39%</div></div>
+<div class="stat-tile"><div class="lab">단체 객실 비중</div><div class="val">37.7%</div><div class="prev">773실 / 2,048실</div></div>
+<div class="stat-tile"><div class="lab">주중 일평균 중 개인</div><div class="val">26.1실</div><div class="prev">주중 전체 53.5실</div></div>
+<div class="stat-tile"><div class="lab">단체 종료 후 주중</div><div class="val">21~36실</div><div class="prev">OCC 6~10%</div></div>
+</div>
+<ul class='pts'><li><b>11월은 137.8백만원·2,048실로 마감했다</b> — 10월(225.6백만·2,376실)의 61%다. ADR 67,282원은 4월 다음으로 낮다.</li><li><b>객실의 37.7%·매출의 33.5%가 장기 단체 하나</b>(촬영팀, 10/24~11/21)였다. 11/1~21에는 판매객실의 47%가 단체다.</li><li><b>주중을 채운 것은 단체였다</b> — 주중 일평균 53.5실 중 개인은 26.1실. 단체가 떠난 뒤 주중은 <b>21~36실</b>이다.</li></ul>
+<h2>2. 일자별 — 단체가 바닥을 깔았다</h2>
+<div class="legend"><span><i style="background:var(--c1)"></i>개인 (FIT)</span><span><i style="background:var(--c2)"></i>단체 (Group)</span></div>
+<div class="fig"><div class="cap">11월 일자별 판매객실 — 막대에 마우스를 올리면 개인·단체·매출</div><svg viewBox="0 0 900 280" class="chart" role="img" aria-label="11월 일자별 개인·단체 판매객실">
+<line x1="40" y1="226.0" x2="890" y2="226.0" class="grid"/>
+<text x="36" y="229.4" class="ytick" text-anchor="end">0</text>
+<line x1="40" y1="175.5" x2="890" y2="175.5" class="grid"/>
+<text x="36" y="178.9" class="ytick" text-anchor="end">50</text>
+<line x1="40" y1="125.0" x2="890" y2="125.0" class="grid"/>
+<text x="36" y="128.4" class="ytick" text-anchor="end">100</text>
+<line x1="40" y1="74.5" x2="890" y2="74.5" class="grid"/>
+<text x="36" y="77.9" class="ytick" text-anchor="end">150</text>
+<line x1="40" y1="24.0" x2="890" y2="24.0" class="grid"/>
+<text x="36" y="27.4" class="ytick" text-anchor="end">200</text>
+<text x="36" y="14" class="axis-unit" text-anchor="end">실</text>
+<rect x="46.0" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="186.7" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="214.8" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="242.9" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="383.6" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="411.7" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="439.9" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="580.5" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="608.7" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="636.8" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="777.5" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="805.6" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<rect x="833.7" y="24" width="28.1" height="202" fill="var(--muted)" fill-opacity=".07"/>
+<line x1="636.8" y1="18" x2="636.8" y2="226" class="divider"/>
+<text x="630.8" y="14" class="peaklab" text-anchor="end">← 장기 단체 투숙 (~11/21)</text>
+<text x="642.8" y="14" class="peaklab" text-anchor="start">단체 종료 후 →</text>
+<rect x="49.0" y="200.8" width="22.1" height="25.2" fill="var(--c1)"/>
+<path d="M 49.0,198.8 L 49.0,163.4 Q 49.0,160.4 52.0,160.4 L 68.1,160.4 Q 71.1,160.4 71.1,163.4 L 71.1,198.8 Z" fill="var(--c2)"/>
+<text x="60.1" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">1</text>
+<text x="60.1" y="252" class="subtick" text-anchor="middle">일</text>
+<rect x="46.0" y="24" width="28.1" height="202" fill="transparent"><title>11/1(일) 합계 63실 (OCC 17.6%) · 개인 25실 · 단체 38실 · 객실매출 3,698,251원</title></rect>
+<rect x="77.1" y="198.7" width="22.1" height="27.3" fill="var(--c1)"/>
+<path d="M 77.1,196.7 L 77.1,157.3 Q 77.1,154.3 80.1,154.3 L 96.3,154.3 Q 99.3,154.3 99.3,157.3 L 99.3,196.7 Z" fill="var(--c2)"/>
+<text x="88.2" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">2</text>
+<text x="88.2" y="252" class="subtick" text-anchor="middle">월</text>
+<rect x="74.1" y="24" width="28.1" height="202" fill="transparent"><title>11/2(월) 합계 69실 (OCC 19.3%) · 개인 27실 · 단체 42실 · 객실매출 3,969,788원</title></rect>
+<rect x="105.3" y="194.7" width="22.1" height="31.3" fill="var(--c1)"/>
+<path d="M 105.3,192.7 L 105.3,154.3 Q 105.3,151.3 108.3,151.3 L 124.4,151.3 Q 127.4,151.3 127.4,154.3 L 127.4,192.7 Z" fill="var(--c2)"/>
+<text x="116.3" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">3</text>
+<text x="116.3" y="252" class="subtick" text-anchor="middle">화</text>
+<rect x="102.3" y="24" width="28.1" height="202" fill="transparent"><title>11/3(화) 합계 72실 (OCC 20.1%) · 개인 31실 · 단체 41실 · 객실매출 4,254,650원</title></rect>
+<rect x="133.4" y="187.6" width="22.1" height="38.4" fill="var(--c1)"/>
+<path d="M 133.4,185.6 L 133.4,147.2 Q 133.4,144.2 136.4,144.2 L 152.5,144.2 Q 155.5,144.2 155.5,147.2 L 155.5,185.6 Z" fill="var(--c2)"/>
+<text x="144.5" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">4</text>
+<text x="144.5" y="252" class="subtick" text-anchor="middle">수</text>
+<rect x="130.4" y="24" width="28.1" height="202" fill="transparent"><title>11/4(수) 합계 79실 (OCC 22.1%) · 개인 38실 · 단체 41실 · 객실매출 4,626,978원</title></rect>
+<rect x="161.5" y="187.6" width="22.1" height="38.4" fill="var(--c1)"/>
+<path d="M 161.5,185.6 L 161.5,147.2 Q 161.5,144.2 164.5,144.2 L 180.7,144.2 Q 183.7,144.2 183.7,147.2 L 183.7,185.6 Z" fill="var(--c2)"/>
+<text x="172.6" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">5</text>
+<text x="172.6" y="252" class="subtick" text-anchor="middle">목</text>
+<rect x="158.5" y="24" width="28.1" height="202" fill="transparent"><title>11/5(목) 합계 79실 (OCC 22.1%) · 개인 38실 · 단체 41실 · 객실매출 4,620,406원</title></rect>
+<rect x="189.7" y="154.3" width="22.1" height="71.7" fill="var(--c1)"/>
+<path d="M 189.7,152.3 L 189.7,111.9 Q 189.7,108.9 192.7,108.9 L 208.8,108.9 Q 211.8,108.9 211.8,111.9 L 211.8,152.3 Z" fill="var(--c2)"/>
+<text x="200.7" y="103.9" class="barval sm" text-anchor="middle">114</text>
+<text x="200.7" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">6</text>
+<text x="200.7" y="252" class="subtick" text-anchor="middle">금</text>
+<rect x="186.7" y="24" width="28.1" height="202" fill="transparent"><title>11/6(금) 합계 114실 (OCC 31.8%) · 개인 71실 · 단체 43실 · 객실매출 7,349,279원</title></rect>
+<rect x="217.8" y="87.6" width="22.1" height="138.4" fill="var(--c1)"/>
+<path d="M 217.8,85.6 L 217.8,44.2 Q 217.8,41.2 220.8,41.2 L 236.9,41.2 Q 239.9,41.2 239.9,44.2 L 239.9,85.6 Z" fill="var(--c2)"/>
+<text x="228.9" y="36.2" class="barval sm" text-anchor="middle">181</text>
+<text x="228.9" y="240" class="catlab" text-anchor="middle" style="font-size:9.5px">7</text>
+<text x="228.9" y="252" class="subtick" text-anchor="middle">토</text>
+<rect x="214.8" y="24" width="28.1" height="202" fill="transparent"><title>11/7(토) 합계 181실 (OCC 50.6%) · 개인 137실 · 단체 44실 · 객실매출 14,968,684원</title></rect>
+<rect x="245.9" y="203.8" width="22.1" height="22.2" fill="var(--c1)"/>
+<path d="M 245.9,201.8 L 245.9,156.3 Q 245.9,153.3 248.9,153.3 L 265.1,153.3 Q 268.1,153.3 268.1,156.3 L 268.1,201.8 Z" fill="var(--c2)"/>
+<text x="257.0" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">8</text>
+<text x="257.0" y="252" class="subtick" text-anchor="middle">일</text>
+<rect x="242.9" y="24" width="28.1" height="202" fill="transparent"><title>11/8(일) 합계 70실 (OCC 19.6%) · 개인 22실 · 단체 48실 · 객실매출 4,426,385원</title></rect>
+<rect x="274.1" y="204.8" width="22.1" height="21.2" fill="var(--c1)"/>
+<path d="M 274.1,202.8 L 274.1,168.4 Q 274.1,165.4 277.1,165.4 L 293.2,165.4 Q 296.2,165.4 296.2,168.4 L 296.2,202.8 Z" fill="var(--c2)"/>
+<text x="285.1" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">9</text>
+<text x="285.1" y="252" class="subtick" text-anchor="middle">월</text>
+<rect x="271.1" y="24" width="28.1" height="202" fill="transparent"><title>11/9(월) 합계 58실 (OCC 16.2%) · 개인 21실 · 단체 37실 · 객실매출 3,158,391원</title></rect>
+<rect x="302.2" y="201.8" width="22.1" height="24.2" fill="var(--c1)"/>
+<path d="M 302.2,199.8 L 302.2,166.4 Q 302.2,163.4 305.2,163.4 L 321.3,163.4 Q 324.3,163.4 324.3,166.4 L 324.3,199.8 Z" fill="var(--c2)"/>
+<text x="313.3" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">10</text>
+<text x="313.3" y="252" class="subtick" text-anchor="middle">화</text>
+<rect x="299.2" y="24" width="28.1" height="202" fill="transparent"><title>11/10(화) 합계 60실 (OCC 16.8%) · 개인 24실 · 단체 36실 · 객실매출 3,119,297원</title></rect>
+<rect x="330.3" y="191.7" width="22.1" height="34.3" fill="var(--c1)"/>
+<path d="M 330.3,189.7 L 330.3,151.2 Q 330.3,148.2 333.3,148.2 L 349.5,148.2 Q 352.5,148.2 352.5,151.2 L 352.5,189.7 Z" fill="var(--c2)"/>
+<text x="341.4" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">11</text>
+<text x="341.4" y="252" class="subtick" text-anchor="middle">수</text>
+<rect x="327.3" y="24" width="28.1" height="202" fill="transparent"><title>11/11(수) 합계 75실 (OCC 20.9%) · 개인 34실 · 단체 41실 · 객실매출 4,100,525원</title></rect>
+<rect x="358.5" y="195.7" width="22.1" height="30.3" fill="var(--c1)"/>
+<path d="M 358.5,193.7 L 358.5,157.3 Q 358.5,154.3 361.5,154.3 L 377.6,154.3 Q 380.6,154.3 380.6,157.3 L 380.6,193.7 Z" fill="var(--c2)"/>
+<text x="369.5" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">12</text>
+<text x="369.5" y="252" class="subtick" text-anchor="middle">목</text>
+<rect x="355.5" y="24" width="28.1" height="202" fill="transparent"><title>11/12(목) 합계 69실 (OCC 19.3%) · 개인 30실 · 단체 39실 · 객실매출 4,197,391원</title></rect>
+<rect x="386.6" y="171.5" width="22.1" height="54.5" fill="var(--c1)"/>
+<path d="M 386.6,169.5 L 386.6,133.1 Q 386.6,130.1 389.6,130.1 L 405.7,130.1 Q 408.7,130.1 408.7,133.1 L 408.7,169.5 Z" fill="var(--c2)"/>
+<text x="397.7" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">13</text>
+<text x="397.7" y="252" class="subtick" text-anchor="middle">금</text>
+<rect x="383.6" y="24" width="28.1" height="202" fill="transparent"><title>11/13(금) 합계 93실 (OCC 26.0%) · 개인 54실 · 단체 39실 · 객실매출 7,638,152원</title></rect>
+<rect x="414.7" y="130.1" width="22.1" height="95.9" fill="var(--c1)"/>
+<path d="M 414.7,128.1 L 414.7,92.7 Q 414.7,89.7 417.7,89.7 L 433.9,89.7 Q 436.9,89.7 436.9,92.7 L 436.9,128.1 Z" fill="var(--c2)"/>
+<text x="425.8" y="84.7" class="barval sm" text-anchor="middle">133</text>
+<text x="425.8" y="240" class="catlab" text-anchor="middle" style="font-size:9.5px">14</text>
+<text x="425.8" y="252" class="subtick" text-anchor="middle">토</text>
+<rect x="411.7" y="24" width="28.1" height="202" fill="transparent"><title>11/14(토) 합계 133실 (OCC 37.2%) · 개인 95실 · 단체 38실 · 객실매출 11,488,296원</title></rect>
+<rect x="442.9" y="204.8" width="22.1" height="21.2" fill="var(--c1)"/>
+<path d="M 442.9,202.8 L 442.9,171.4 Q 442.9,168.4 445.9,168.4 L 462.0,168.4 Q 465.0,168.4 465.0,171.4 L 465.0,202.8 Z" fill="var(--c2)"/>
+<text x="453.9" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">15</text>
+<text x="453.9" y="252" class="subtick" text-anchor="middle">일</text>
+<rect x="439.9" y="24" width="28.1" height="202" fill="transparent"><title>11/15(일) 합계 55실 (OCC 15.4%) · 개인 21실 · 단체 34실 · 객실매출 3,365,732원</title></rect>
+<rect x="471.0" y="215.9" width="22.1" height="10.1" fill="var(--c1)"/>
+<path d="M 471.0,213.9 L 471.0,181.6 Q 471.0,178.6 474.0,178.6 L 490.1,178.6 Q 493.1,178.6 493.1,181.6 L 493.1,213.9 Z" fill="var(--c2)"/>
+<text x="482.1" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">16</text>
+<text x="482.1" y="252" class="subtick" text-anchor="middle">월</text>
+<rect x="468.0" y="24" width="28.1" height="202" fill="transparent"><title>11/16(월) 합계 45실 (OCC 12.6%) · 개인 10실 · 단체 35실 · 객실매출 2,600,181원</title></rect>
+<rect x="499.1" y="212.9" width="22.1" height="13.1" fill="var(--c1)"/>
+<path d="M 499.1,210.9 L 499.1,173.5 Q 499.1,170.5 502.1,170.5 L 518.3,170.5 Q 521.3,170.5 521.3,173.5 L 521.3,210.9 Z" fill="var(--c2)"/>
+<text x="510.2" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">17</text>
+<text x="510.2" y="252" class="subtick" text-anchor="middle">화</text>
+<rect x="496.1" y="24" width="28.1" height="202" fill="transparent"><title>11/17(화) 합계 53실 (OCC 14.8%) · 개인 13실 · 단체 40실 · 객실매출 3,173,545원</title></rect>
+<rect x="527.3" y="205.8" width="22.1" height="20.2" fill="var(--c1)"/>
+<path d="M 527.3,203.8 L 527.3,171.4 Q 527.3,168.4 530.3,168.4 L 546.4,168.4 Q 549.4,168.4 549.4,171.4 L 549.4,203.8 Z" fill="var(--c2)"/>
+<text x="538.3" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">18</text>
+<text x="538.3" y="252" class="subtick" text-anchor="middle">수</text>
+<rect x="524.3" y="24" width="28.1" height="202" fill="transparent"><title>11/18(수) 합계 55실 (OCC 15.4%) · 개인 20실 · 단체 35실 · 객실매출 3,253,060원</title></rect>
+<rect x="555.4" y="212.9" width="22.1" height="13.1" fill="var(--c1)"/>
+<path d="M 555.4,210.9 L 555.4,176.5 Q 555.4,173.5 558.4,173.5 L 574.5,173.5 Q 577.5,173.5 577.5,176.5 L 577.5,210.9 Z" fill="var(--c2)"/>
+<text x="566.5" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">19</text>
+<text x="566.5" y="252" class="subtick" text-anchor="middle">목</text>
+<rect x="552.4" y="24" width="28.1" height="202" fill="transparent"><title>11/19(목) 합계 50실 (OCC 14.0%) · 개인 13실 · 단체 37실 · 객실매출 2,818,164원</title></rect>
+<rect x="583.5" y="175.5" width="22.1" height="50.5" fill="var(--c1)"/>
+<path d="M 583.5,173.5 L 583.5,168.4 Q 583.5,165.4 586.5,165.4 L 602.7,165.4 Q 605.7,165.4 605.7,168.4 L 605.7,173.5 Z" fill="var(--c2)"/>
+<text x="594.6" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">20</text>
+<text x="594.6" y="252" class="subtick" text-anchor="middle">금</text>
+<rect x="580.5" y="24" width="28.1" height="202" fill="transparent"><title>11/20(금) 합계 58실 (OCC 16.2%) · 개인 50실 · 단체 8실 · 객실매출 3,911,033원</title></rect>
+<rect x="611.7" y="111.9" width="22.1" height="114.1" fill="var(--c1)"/>
+<path d="M 611.7,109.9 L 611.7,97.7 Q 611.7,94.7 614.7,94.7 L 630.8,94.7 Q 633.8,94.7 633.8,97.7 L 633.8,109.9 Z" fill="var(--c2)"/>
+<text x="622.7" y="89.7" class="barval sm" text-anchor="middle">128</text>
+<text x="622.7" y="240" class="catlab" text-anchor="middle" style="font-size:9.5px">21</text>
+<text x="622.7" y="252" class="subtick" text-anchor="middle">토</text>
+<rect x="608.7" y="24" width="28.1" height="202" fill="transparent"><title>11/21(토) 합계 128실 (OCC 35.8%) · 개인 113실 · 단체 15실 · 객실매출 9,768,100원</title></rect>
+<path d="M 639.8,226 L 639.8,204.8 Q 639.8,201.8 642.8,201.8 L 658.9,201.8 Q 661.9,201.8 661.9,204.8 L 661.9,226 Z" fill="var(--c1)"/>
+<text x="650.9" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">22</text>
+<text x="650.9" y="252" class="subtick" text-anchor="middle">일</text>
+<rect x="636.8" y="24" width="28.1" height="202" fill="transparent"><title>11/22(일) 합계 24실 (OCC 6.7%) · 개인 24실 · 단체 0실 · 객실매출 1,282,364원</title></rect>
+<path d="M 667.9,226 L 667.9,207.8 Q 667.9,204.8 670.9,204.8 L 687.1,204.8 Q 690.1,204.8 690.1,207.8 L 690.1,226 Z" fill="var(--c1)"/>
+<text x="679.0" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">23</text>
+<text x="679.0" y="252" class="subtick" text-anchor="middle">월</text>
+<rect x="664.9" y="24" width="28.1" height="202" fill="transparent"><title>11/23(월) 합계 21실 (OCC 5.9%) · 개인 21실 · 단체 0실 · 객실매출 942,832원</title></rect>
+<path d="M 696.1,226 L 696.1,202.7 Q 696.1,199.7 699.1,199.7 L 715.2,199.7 Q 718.2,199.7 718.2,202.7 L 718.2,226 Z" fill="var(--c1)"/>
+<text x="707.1" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">24</text>
+<text x="707.1" y="252" class="subtick" text-anchor="middle">화</text>
+<rect x="693.1" y="24" width="28.1" height="202" fill="transparent"><title>11/24(화) 합계 26실 (OCC 7.3%) · 개인 26실 · 단체 0실 · 객실매출 1,315,549원</title></rect>
+<path d="M 724.2,226 L 724.2,192.6 Q 724.2,189.6 727.2,189.6 L 743.3,189.6 Q 746.3,189.6 746.3,192.6 L 746.3,226 Z" fill="var(--c1)"/>
+<text x="735.3" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">25</text>
+<text x="735.3" y="252" class="subtick" text-anchor="middle">수</text>
+<rect x="721.2" y="24" width="28.1" height="202" fill="transparent"><title>11/25(수) 합계 36실 (OCC 10.1%) · 개인 36실 · 단체 0실 · 객실매출 1,790,056원</title></rect>
+<path d="M 752.3,226 L 752.3,194.7 Q 752.3,191.7 755.3,191.7 L 771.5,191.7 Q 774.5,191.7 774.5,194.7 L 774.5,226 Z" fill="var(--c1)"/>
+<text x="763.4" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">26</text>
+<text x="763.4" y="252" class="subtick" text-anchor="middle">목</text>
+<rect x="749.3" y="24" width="28.1" height="202" fill="transparent"><title>11/26(목) 합계 34실 (OCC 9.5%) · 개인 34실 · 단체 0실 · 객실매출 1,855,937원</title></rect>
+<path d="M 780.5,226 L 780.5,149.2 Q 780.5,146.2 783.5,146.2 L 799.6,146.2 Q 802.6,146.2 802.6,149.2 L 802.6,226 Z" fill="var(--c1)"/>
+<text x="791.5" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">27</text>
+<text x="791.5" y="252" class="subtick" text-anchor="middle">금</text>
+<rect x="777.5" y="24" width="28.1" height="202" fill="transparent"><title>11/27(금) 합계 79실 (OCC 22.1%) · 개인 79실 · 단체 0실 · 객실매출 4,950,428원</title></rect>
+<rect x="808.6" y="106.8" width="22.1" height="119.2" fill="var(--c1)"/>
+<path d="M 808.6,104.8 L 808.6,104.8 Q 808.6,103.8 809.6,103.8 L 829.7,103.8 Q 830.7,103.8 830.7,104.8 L 830.7,104.8 Z" fill="var(--c2)"/>
+<text x="819.7" y="98.8" class="barval sm" text-anchor="middle">119</text>
+<text x="819.7" y="240" class="catlab" text-anchor="middle" style="font-size:9.5px">28</text>
+<text x="819.7" y="252" class="subtick" text-anchor="middle">토</text>
+<rect x="805.6" y="24" width="28.1" height="202" fill="transparent"><title>11/28(토) 합계 119실 (OCC 33.2%) · 개인 118실 · 단체 1실 · 객실매출 11,383,968원</title></rect>
+<path d="M 836.7,226 L 836.7,206.8 Q 836.7,203.8 839.7,203.8 L 855.9,203.8 Q 858.9,203.8 858.9,206.8 L 858.9,226 Z" fill="var(--c1)"/>
+<text x="847.8" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">29</text>
+<text x="847.8" y="252" class="subtick" text-anchor="middle">일</text>
+<rect x="833.7" y="24" width="28.1" height="202" fill="transparent"><title>11/29(일) 합계 22실 (OCC 6.1%) · 개인 22실 · 단체 0실 · 객실매출 1,471,841원</title></rect>
+<path d="M 864.9,226 L 864.9,200.7 Q 864.9,197.7 867.9,197.7 L 884.0,197.7 Q 887.0,197.7 887.0,200.7 L 887.0,226 Z" fill="var(--c1)"/>
+<text x="875.9" y="240" class="xtick" text-anchor="middle" style="font-size:9.5px">30</text>
+<text x="875.9" y="252" class="subtick" text-anchor="middle">월</text>
+<rect x="861.9" y="24" width="28.1" height="202" fill="transparent"><title>11/30(월) 합계 28실 (OCC 7.8%) · 개인 28실 · 단체 0실 · 객실매출 2,295,185원</title></rect>
+<text x="890" y="276" class="subtick" text-anchor="end">음영은 주말(금~일) · 굵은 날짜는 토요일</text>
+</svg></div>
+<ul class='pts'><li>11/1~19 단체는 <b>매일 34~48실</b>을 깔았다. 그 위에 얹힌 주중 개인은 10~38실이다.</li><li>솟는 날은 여전히 <b>토요일</b>이다 — 11/7 181실, 11/14 133실, 11/21 128실, 11/28 119실. 토요일 매출은 대부분 개인이다.</li><li>단체가 빠진 11/22 이후 주중은 <b>21~36실(OCC 6~10%)</b>로, 단체가 없을 때의 비수기 주중 기초 수요가 이 정도라는 뜻이다.</li></ul>
+<h2>3. 구간별 — 단체 기간과 그 뒤</h2>
+<div class="two">
+<div class="fig"><div class="cap">일평균 판매객실 — 개인·단체</div><svg viewBox="0 0 460 230" class="chart" role="img" aria-label="구간별 일평균 판매객실">
+<line x1="40" y1="172.0" x2="450" y2="172.0" class="grid"/>
+<text x="36" y="175.4" class="ytick" text-anchor="end">0</text>
+<line x1="40" y1="134.5" x2="450" y2="134.5" class="grid"/>
+<text x="36" y="137.9" class="ytick" text-anchor="end">30</text>
+<line x1="40" y1="97.0" x2="450" y2="97.0" class="grid"/>
+<text x="36" y="100.4" class="ytick" text-anchor="end">60</text>
+<line x1="40" y1="59.5" x2="450" y2="59.5" class="grid"/>
+<text x="36" y="62.9" class="ytick" text-anchor="end">90</text>
+<line x1="40" y1="22.0" x2="450" y2="22.0" class="grid"/>
+<text x="36" y="25.4" class="ytick" text-anchor="end">120</text>
+<text x="36" y="13" class="axis-unit" text-anchor="end">실/일</text>
+<rect x="68.5" y="140.9" width="56.0" height="31.1" fill="var(--c1)"><title>단체 기간 주중 개인 일평균 24.9실</title></rect>
+<path d="M 68.5,138.9 L 68.5,94.4 Q 68.5,90.4 72.5,90.4 L 120.5,90.4 Q 124.5,90.4 124.5,94.4 L 124.5,138.9 Z" fill="var(--c2)"><title>단체 기간 주중 단체 일평균 38.8실</title></path>
+<text x="129.5" y="118.1" class="subtick">38.8</text>
+<text x="129.5" y="159.9" class="subtick">24.9</text>
+<text x="96.5" y="84.4" class="barval" text-anchor="middle">63.7</text>
+<text x="96.5" y="187" class="catlab" text-anchor="middle">주중</text>
+<text x="96.5" y="200" class="subtick" text-anchor="middle">단체 기간</text>
+<rect x="169.5" y="90.3" width="56.0" height="81.7" fill="var(--c1)"><title>단체 기간 주말 개인 일평균 65.3실</title></rect>
+<path d="M 169.5,88.3 L 169.5,49.7 Q 169.5,45.7 173.5,45.7 L 221.5,45.7 Q 225.5,45.7 225.5,49.7 L 225.5,88.3 Z" fill="var(--c2)"><title>단체 기간 주말 단체 일평균 34.1실</title></path>
+<text x="230.5" y="70.5" class="subtick">34.1</text>
+<text x="230.5" y="134.7" class="subtick">65.3</text>
+<text x="197.5" y="39.7" class="barval" text-anchor="middle">99.4</text>
+<text x="197.5" y="187" class="catlab" text-anchor="middle">주말</text>
+<text x="197.5" y="200" class="subtick" text-anchor="middle">단체 기간</text>
+<rect x="270.5" y="135.8" width="56.0" height="36.2" fill="var(--c1)"><title>단체 종료 후 주중 개인 일평균 29.0실</title></rect>
+<text x="331.5" y="157.4" class="subtick">29.0</text>
+<text x="298.5" y="129.8" class="barval" text-anchor="middle">29.0</text>
+<text x="298.5" y="187" class="catlab" text-anchor="middle">주중</text>
+<text x="298.5" y="200" class="subtick" text-anchor="middle">단체 종료 후</text>
+<rect x="371.5" y="96.1" width="56.0" height="75.9" fill="var(--c1)"><title>단체 종료 후 주말 개인 일평균 60.8실</title></rect>
+<path d="M 371.5,94.1 L 371.5,97.8 Q 371.5,93.8 375.5,93.8 L 423.5,93.8 Q 427.5,93.8 427.5,97.8 L 427.5,94.1 Z" fill="var(--c2)"><title>단체 종료 후 주말 단체 일평균 0.2실</title></path>
+<text x="432.5" y="97.4" class="subtick">0.2</text>
+<text x="432.5" y="137.5" class="subtick">60.8</text>
+<text x="399.5" y="87.8" class="barval" text-anchor="middle">61.0</text>
+<text x="399.5" y="187" class="catlab" text-anchor="middle">주말</text>
+<text x="399.5" y="200" class="subtick" text-anchor="middle">단체 종료 후</text>
+</svg></div>
+<div class="fig"><div class="cap">11월 객실매출의 개인 · 단체 구성</div><svg viewBox="0 0 460 86" class="chart" role="img" aria-label="11월 개인·단체 매출 비중">
+<rect x="12" y="20" width="288.8" height="34" rx="4" fill="var(--c1)"><title>개인(FIT) 1,275실 · 91,594,448원 (66.5%)</title></rect>
+<rect x="302.8" y="20" width="145.2" height="34" rx="4" fill="var(--c2)"><title>단체(Group) 773실 · 46,200,000원 (33.5%)</title></rect>
+<text x="156.9" y="42.1" class="stackval" text-anchor="middle">개인 66.5%</text>
+<text x="374.9" y="42.1" class="stackval" text-anchor="middle">단체 33.5%</text>
+<text x="12" y="71" class="subtick" text-anchor="start">개인 1,275실 · ADR 71,839원</text>
+<text x="448" y="71" class="subtick" text-anchor="end">단체 773실 · ADR 59,767원</text>
+<text x="12" y="12" class="axis-unit" text-anchor="start">2026년 11월 · PMS 원장</text>
+</svg></div>
+</div>
+<ul class='pts'><li>단체 기간(11/1~21) 주중은 일평균 63.7실이었는데 그중 개인은 24.9실이다. 단체가 끝난 뒤 주중은 29.0실 — <b>개인 주중 수요는 단체 유무와 상관없이 20실대</b>다.</li><li>주말 개인은 단체 기간 65.3실, 종료 후 60.8실로 <b>개인이 실제로 찾는 날은 주말</b>이다.</li><li>단체 ADR 59,767원은 개인(71,839원)보다 17% 낮다. 단체는 매출의 33.5%(46.2백만원)를 만들었다.</li></ul>
+<h2>4. 시사점</h2>
+<ul class='pts'><li><b>단가를 받는 것은 개인, 주중을 채우는 것은 단체</b>다. 9월(단체 16.4%)과 11월(단체 33.5%)이 같은 구조를 보여준다.</li><li>비수기 주중 기초 수요는 20~30실대다. <b>주중 단체를 몇 건, 어떤 하한 단가로 받을지</b>가 비수기 매출을 결정한다 — 보고서 실행 우선순위 1·4·5·6번(관 주도 행사 단체 · 베이스 블록 계약 · 전지훈련·연수 합숙 · 주중 장기체류 요금제)이 이 문제를 겨냥한다.</li><li>장기 단체는 끝나는 날 주중이 한꺼번에 빈다. <b>다음 단체를 종료일 전에 잇는 영업</b>(단체 파이프라인 관리)이 필요하다.</li></ul>
+<h2>5. 데이터 기준</h2>
+<ul class='pts'><li>PMS 원장 「Sales On the Book」(Sales Month 11/2026, Rsvn Sts: Definite, ADR Inc Comp, Exclude OOO)의 일자별 개인·단체 값이다. 월계 2,048실 · 137,794,448원이 일일보고 합산과 일치한다.</li><li>주중은 월~목, 주말은 금~일 숙박일 기준. OCC는 가용 358실 기준이다(원장 표기는 360실 기준).</li><li>단체 기간은 원장에서 단체 객실이 매일 잡힌 11/1~21로 잡았다(11/28 단체 1실은 별건).</li></ul>
+</div></body></html>
