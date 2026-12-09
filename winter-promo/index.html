@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강원 겨울 프로모션 동향</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: an internal competitive brief, same visual language as the 평창 숙박시장 개요 page
+   IDEA a season sales calendar on the marketing desk: every competitor package as a bar across Nov–Mar, today marked
+   PICTURE the 19-row stay-period calendar with a 12/9 line; second graphic, the package-component matrix with an empty pet column
+   COLOUR pure white, near-black ink, cobalt for 평창권, green for 강원 기타, vermilion for today and gaps
+   TYPE IBM Plex Sans KR 700 + Noto Sans KR
+   LAYOUT laptop: title and lead, KPI strip, calendar full width; phone: same order, calendar label column narrows */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1018);--ink:light-dark(#111827,#e8ecf3);--mute:light-dark(#4b5563,#a3adbd);
+--rule:light-dark(#e3e7ee,#232b3a);--soft:light-dark(#f4f6fb,#131a27);
+--pc:light-dark(#1f45c9,#7b9bff);--gw:light-dark(#137a52,#4fd19b);--hot:light-dark(#d2401f,#ff7a5a);
+--track:light-dark(#eef1f7,#182030)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--pc);text-underline-offset:2px}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);max-width:22ch}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+h3{font-size:18px;margin:22px 0 8px}
+p{margin:0 0 14px;max-width:72ch}
+.band{padding-block:clamp(28px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band+.band{border-top:1px solid var(--rule)}
+.wrap{max-width:1180px;margin:0 auto}
+.notice{font-size:14px;color:var(--mute);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;margin:0 0 22px;max-width:none}
+.lead{font-size:17px;max-width:80ch;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:0;border-top:2px solid var(--ink);margin-top:24px}
+.kpi{padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+.kpi b{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:30px;line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.hot b{color:var(--hot)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:8px 0 14px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.legend .ln::before{width:2px;height:14px;border-radius:0}
+.legend .sl::before{background:none;border:2px dashed var(--mute);height:10px}
+.cal{position:relative;margin-top:6px}
+.axis,.crow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center}
+.axis{font-size:13px;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:4px}
+.months{position:relative;height:20px}
+.months span{position:absolute;top:0}
+.crow{min-height:30px;border-bottom:1px solid var(--rule);font-size:14px}
+.crow .nm{line-height:1.3;padding-block:4px}
+.crow .nm small{display:block;color:var(--mute);font-size:12.5px}
+.lane{position:relative;height:30px}
+.lane .grid{position:absolute;top:0;bottom:0;border-left:1px dashed var(--rule)}
+.lane .bar{position:absolute;top:8px;height:14px;border-radius:3px}
+.lane .bar.pc{background:var(--pc)}
+.lane .bar.gw{background:var(--gw)}
+.lane .bar.sale{background:none;border:2px dashed var(--mute);top:9px;height:12px}
+.lane .bar.more{background:none;border:2px dashed currentColor;top:9px;height:12px}
+.lane .cut{position:absolute;top:4px;width:2px;height:22px;background:var(--ink)}
+.lane .arrow{position:absolute;right:-2px;top:7px;font-size:12px;color:var(--mute)}
+.today{position:absolute;top:0;bottom:0;width:2px;background:var(--hot);pointer-events:none}
+.today b{position:absolute;top:-22px;left:4px;font-size:13px;color:var(--hot);white-space:nowrap}
+.cap{font-size:13px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:700;color:var(--mute);font-size:13px}
+.mx th,.mx td{text-align:center;padding:7px 6px;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left;white-space:normal}
+.mx td.y::after{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--c,var(--pc))}
+.mx td.p::after{content:"";display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--hot)}
+.mx tr.gwr td.y{--c:var(--gw)}
+.mx tfoot td{font-weight:700;border-top:2px solid var(--ink);font-variant-numeric:tabular-nums}
+.mx col.gap{background:color-mix(in srgb,var(--hot) 8%,transparent)}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.ladder{display:grid;gap:8px;margin-top:8px}
+.lr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.lr .tr{position:relative;height:18px;background:var(--track);border-radius:3px}
+.lr .tr i{position:absolute;top:0;bottom:0;left:0;border-radius:3px}
+.lr .v{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.callout{border-left:3px solid var(--pc);padding:4px 0 4px 16px;margin:18px 0}
+.callout b{font-family:"IBM Plex Sans KR",sans-serif}
+.qa td:first-child{white-space:nowrap;font-weight:700}
+.ins{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ins li{border:1px solid var(--rule);border-radius:8px;padding:16px 18px;font-size:15px}
+.ins li b{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:17px;margin-bottom:6px}
+.sn{display:inline-block;font-size:12px;line-height:1.4;padding:0 6px;border:1px solid var(--rule);border-radius:4px;color:var(--mute);white-space:nowrap}
+.cases td.n{white-space:nowrap;font-weight:700}
+.cases td.l a{display:inline-block;margin-right:8px}
+.grp{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+ul.warn{padding-left:1.2em;max-width:80ch}
+ul.warn li{margin-bottom:8px}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.ins{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.axis,.crow{grid-template-columns:minmax(0,8.5em) minmax(0,1fr);gap:8px}.crow .nm small{display:none}.crow{font-size:13px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400;flex:none}.stack td.l{display:block}.stack td.l::before{display:block}.lr{grid-template-columns:minmax(0,8em) minmax(0,1fr) 4.2em}.qa td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+<p class="notice">2026년 12월 9일 기준 · 2026년 9월~12월 9일에 발표된 2026–27 겨울 시즌 숙박·패키지 프로모션. 가격은 원문 표기 그대로이며 V.A.T 포함 여부는 원문에 적힌 경우만 표시했습니다. 출처 링크는 1건(<span class="sn">검색결과</span>)을 빼고 모두 직접 열어 확인했습니다.</p>
+<h1>강원 겨울 패키지는 체험을 묶고, 반려견 칸은 비어 있다</h1>
+<p class="lead">평창권 11건과 강원 동급 리조트 10건, 모두 21건을 모았습니다. 경쟁사는 거의 다 <strong>“객실 + 조식 2인 + 체험 하나 선택”</strong>으로 팔고, 스키는 그 선택지 중 하나로 내려왔습니다. 판매는 12월 안에 끝내고 투숙은 2월 말까지 열어 1~2월 주중을 미리 채웁니다. 반려견 겨울 전용 패키지와 이번 시즌 홈쇼핑 판매는 한 건도 없었습니다.</p>
+<div class="kpis">
+<div class="kpi"><b>21건</b><span>수집한 겨울 프로모션 (평창 11 · 강원 10)</span></div>
+<div class="kpi"><b>14.3만 원~</b><span>한화리조트 평창 2인 패키지, 휘닉스 연계 · 봉평권 직접 비교 대상</span></div>
+<div class="kpi"><b>약 2배</b><span>모나용평 오픈특가 10만 원 → 본시즌 21.4만 원</span></div>
+<div class="kpi hot"><b>0건</b><span>반려견 겨울 전용 패키지 · 이번 시즌 홈쇼핑 판매</span></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>투숙은 2월 말까지 길게, 판매는 12월 안에 끝낸다</h2>
+<p>각 막대는 투숙 가능 기간입니다. 세로 눈금은 판매 마감일, 점선은 투숙 기간이 나오지 않아 판매 기간으로 대신 그린 것입니다. 빨간 선이 오늘(12/9)입니다.</p>
+<div class="legend"><span style="--c:var(--pc)">평창권</span><span style="--c:var(--gw)">강원 기타</span><span class="sl">판매 기간(투숙 미공개)</span><span class="ln" style="--c:var(--ink)">판매 마감</span><span class="ln" style="--c:var(--hot)">오늘 12/9</span></div>
+<div class="cal" id="cal">
+<div class="axis"><span>프로모션</span><div class="months" id="months"></div></div>
+<div id="rows"></div>
+</div>
+<p class="cap">달력에서 뺀 2건: 휘닉스 NOL라이브(판매 ~11/29, 시작일 미상), 엘리시안 NOL라이브(판매 ~11/25, 개장 11/28). 모나용평 시즌권 객실쿠폰은 2027-06-30까지라 3월 끝에서 잘랐습니다. 델피노는 매체에 따라 1월 말 또는 2/28까지입니다.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>무엇을 묶나: 조식과 리프트는 흔하고, 반려견은 거의 없다</h2>
+<p>패키지 구성품을 공식 페이지와 보도 기준으로 표시했습니다. 속 빈 빨간 원은 별도 상품이 아니라 객실 옵션으로만 있다는 뜻입니다.</p>
+<div class="scroll"><table class="mx">
+<colgroup><col><col><col><col><col><col><col class="gap"><col></colgroup>
+<thead><tr><th>프로모션</th><th>조식</th><th>리프트·렌털</th><th>눈썰매·키즈</th><th>워터·풀·사우나·웰니스</th><th>아트·관광지</th><th>반려견</th><th>셔틀·협업</th></tr></thead>
+<tbody id="mx"></tbody>
+<tfoot><tr id="mxf"></tr></tfoot>
+</table></div>
+<p class="cap">알펜시아 펫 패키지(홀리데이인&amp;스위트)는 2022년부터 상시 운영되는 상품이라 겨울 신규 프로모션으로 세지 않았습니다.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="two">
+<div>
+<h2>공개된 시작가는 10만~23.5만 원대다</h2>
+<p class="cap" style="margin-top:0">2인 기준 “~부터” 가격. 회원가 표기는 따로 적었습니다. 알펜시아·켄싱턴·델피노·오크밸리·레고랜드는 가격을 공개하지 않았습니다.</p>
+<div class="ladder" id="ladder"></div>
+</div>
+<div>
+<h2>봉평권 직접 비교 대상은 한화리조트 평창</h2>
+<div class="callout"><b>스노우 플레이 IN 평창</b><br>객실 1박 + 조식 2인 + 택1(스노우빌리지 / 리프트 4시간 / 렌털 4시간). 2인 14.3만 원부터, “정상가 대비 최대 45% 할인”. 12/5부터 휘닉스 스노우파크 무료 셔틀 상시 운행. 투숙 ~2027-02-28.</div>
+<p>자체 스키장이 없는 숙소가 인접 스키장과 협업해 “숙박은 한화, 스키는 휘닉스” 구조를 만들었습니다. 2021년부터 매년 운영했고, 올해는 조식이 추가됐습니다. 스키장 없이 호텔 안 눈썰매장을 쓰는 켄싱턴(윈터 원더랜드)과, 지역 관광지 입장권을 묶는 소노 영동권이 그다음 비교 대상입니다.</p>
+<p class="src cap"><a href="https://www.news1.kr/industry/hotel-tourism/6369900">뉴스1 2026-11-30</a> · <a href="https://www.thepowernews.co.kr/view.php?ud=202612081023365306de3f0aa1be_7">더파워뉴스 2026-12-08</a> · <a href="https://news.mtn.co.kr/article/2026120215442799584">MTN 2026-12-02</a></p>
+</div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>겨울 여건: 따뜻하고, 쿠폰은 없고, 점유율은 꺾인다</h2>
+<div class="scroll"><table class="qa stack">
+<thead><tr><th>질문</th><th>조사로 확인된 답</th></tr></thead>
+<tbody>
+<tr><td data-l="질문">수요 이동</td><td data-l="">키즈·아트·워터파크·웰니스·연말로 옮겨가고 스키는 선택지 하나가 됐습니다. 아고다 연말 국내 검색 Top10 중 4곳이 강원(속초·강릉·평창·정선)입니다.</td></tr>
+<tr><td data-l="질문">요금</td><td data-l="">모나용평 콘도 객실료 최대 +16.7%(10/1). 3분기 성장은 가격이 끌었고, 4분기 호텔 점유율 전망지수는 97.5로 하락 예상입니다. 강원 상반기 숙박 소비 −14.6%.</td></tr>
+<tr><td data-l="질문">날씨</td><td data-l="">스키장 개장은 11/22~24로 앞당겨졌지만, 엘니뇨로 전면 개장이 늦어지고 있습니다(12/6 보도). 기상청은 12~2월 기온이 평년보다 높을 것으로 봅니다.</td></tr>
+<tr><td data-l="질문">정책 쿠폰</td><td data-l="">숙박세일 페스타 가을편은 11/8에 끝났고 겨울편은 미발표입니다. 반값여행의 2027년 지속 여부도 미확인입니다. 소노 영동권은 강원도 경제진흥원 사업과 연계했습니다.</td></tr>
+<tr><td data-l="질문">채널</td><td data-l="">패키지는 자사몰·회원가·카드 제휴, 시즌권은 NOL 단독. 휘닉스·엘리시안은 NOL라이브를 썼습니다. OTA 겨울 기획전(놀 NOLDAY, 쿠폰 최대 8%)은 전국 단위이고 강원 전용은 없었습니다.</td></tr>
+<tr><td data-l="질문">타겟</td><td data-l="">어린이 동반 가족이 가장 많고, 커플(연말·아트), 2030·수험생(하이원) 순입니다. 반려견 동반 여행은 1인당 지출이 일반 여행의 3.3배라는 조사가 있지만 공략 사례는 거의 없습니다.</td></tr>
+<tr><td data-l="질문">성수일</td><td data-l="">크리스마스와 1~2월 토요일은 패키지 판매에서 뺍니다. 패키지는 주중·비성수일을 채우는 용도입니다.</td></tr>
+<tr><td data-l="질문">성과 수치</td><td data-l="">패키지 판매 실적은 공개되지 않았습니다. 외국인 스키 수요는 전 시즌 비발디 +50% 이상, 휘닉스 +10%였습니다.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>호텔어라운드 평창에 적용한다면</h2>
+<p class="cap" style="margin-top:0">조사 결과에서 끌어낸 추론입니다. 수치 효과는 검증하지 않았습니다.</p>
+<ul class="ins">
+<li><b>휘닉스 연계 상품</b>한화 평창의 “숙박 + 리프트·렌털·눈썰매 택1 + 셔틀”이 같은 봉평권 비교 대상입니다. 휘닉스와 협업할 수 있는지가 첫 검토 대상입니다.</li>
+<li><b>반려견 겨울 패키지</b>경쟁사가 비워 둔 영역이고, 반려견 객실이라는 자산과 맞습니다.</li>
+<li><b>조식 포함 기본값</b>객실 취사가 안 되는 숙소라 조식 포함 구성이 업계 표준과도 맞습니다.</li>
+<li><b>인원 확장형 가치</b>정면 할인보다 “2인 가격에 3~4인”, “초등 조식 무료”처럼 가치를 올리고, 크리스마스와 토요일은 뺍니다.</li>
+<li><b>판매·투숙 기간 설계</b>12/31 판매 마감, 2월 말 투숙으로 1~2월 주중 비수기를 미리 채웁니다.</li>
+<li><b>따뜻한 겨울 대비</b>알펜시아처럼 눈 체험이 막히면 식음 바우처로 대체하는 조항을 함께 둡니다.</li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>사례 21건과 출처</h2>
+<div class="scroll"><table class="cases stack">
+<thead><tr><th>No.</th><th>브랜드 · 프로모션</th><th>기간</th><th>핵심 혜택</th><th>출처</th></tr></thead>
+<tbody id="cases"></tbody>
+</table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>인용 전 주의</h2>
+<ul class="warn">
+<li>“여기어때 12월 예약 강릉 3위·평균 8.36만 원”은 원문이 2022년 기사여서 넣지 않았습니다.</li>
+<li>X6+ 시즌패스 성인 599,000원은 블로그 인용이라 공식 가격으로 확인되지 않았습니다.</li>
+<li>델피노 ART TOGETHER는 매체마다 투숙 기간이 달라 공식 페이지를 다시 확인해야 합니다.</li>
+<li>공식몰 패키지 페이지에는 게시일이 없어 판매·투숙 기간으로 시점을 대신했습니다. 판매가 끝나면 링크가 사라질 수 있습니다.</li>
+<li>이번 시즌 자료를 찾지 못한 곳: 웰리힐리, 롯데리조트 속초, 씨마크, 세인트존스, 스카이베이, 라마다 평창, 하이원 숙박 패키지, 인스케이프 양양 오픈 프로모션.</li>
+</ul>
+<footer style="margin-top:24px">공개 자료(공식 상품 페이지, 보도자료, 언론 보도)로 2026년 12월 9일에 정리했습니다. 호텔어라운드 평창의 내부 수치는 포함하지 않았습니다.</footer>
+</div></section>
+
+<script>
+{
+const D0=Date.UTC(2026,10,1),D1=Date.UTC(2027,2,31),SPAN=(D1-D0)/864e5;
+const pos=s=>{const [y,m,d]=s.split('-').map(Number);return Math.max(0,Math.min(100,((Date.UTC(y,m-1,d)-D0)/864e5)/SPAN*100));};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const months=[['11월','2026-11-01'],['12월','2026-12-01'],['1월','2027-01-01'],['2월','2027-02-01'],['3월','2027-03-01']];
+document.getElementById('months').innerHTML=months.map(([t,d])=>`<span style="left:${pos(d)}%">${t}</span>`).join('');
+const cal=[
+['pc','한화 평창','스노우 플레이 IN 평창','2026-11-30','2027-02-28'],
+['pc','휘닉스 평창','오픈 기념 패키지','2026-11-20','2026-11-30',null,'sale'],
+['pc','모나용평','오픈특가','2026-11-22','2026-12-16'],
+['pc','모나용평','윈터 스키러브','2026-12-04','2027-03-20'],
+['pc','모나용평','맛있는여행','2026-12-04','2027-03-20'],
+['pc','모나용평','시즌권 객실쿠폰','2026-11-01','2027-03-31',null,'arrow'],
+['pc','알펜시아','SKI Holiday','2026-11-28','2027-03-01','2027-03-01'],
+['pc','알펜시아','My first snow trip','2026-12-04','2027-02-28','2026-12-17'],
+['pc','알펜시아','웰니스700','2026-11-01','2027-02-28'],
+['pc','켄싱턴 평창','윈터 원더랜드','2026-12-08','2027-02-28'],
+['gw','비발디파크','My First Winter','2026-12-13','2027-02-21','2026-12-31'],
+['gw','비발디파크','회원전용 윈터 갈라','2026-11-10','2027-02-28','2026-11-30'],
+['gw','쏠비치 삼척','SOL Winter','2026-11-27','2027-02-28'],
+['gw','쏠비치 양양','Year And','2026-11-27','2027-02-28','2026-12-31'],
+['gw','델피노','ART TOGETHER','2026-12-02','2027-01-31',null,'more'],
+['gw','소노 영동권','Winter Morning Deal','2026-11-10','2026-12-17','2026-11-30'],
+['gw','오크밸리','뮤지엄산 페스티브','2026-12-01','2026-12-31'],
+['gw','레고랜드 호텔','산타 패키지','2026-12-18','2026-12-26'],
+['gw','하이원','개장 프로모션(비숙박)','2026-11-24','2027-02-28']
+];
+const grid=months.map(([,d])=>`<i class="grid" style="left:${pos(d)}%"></i>`).join('');
+document.getElementById('rows').innerHTML=cal.map(([g,b,n,s,e,cut,k])=>{
+ const L=pos(s),W=Math.max(1.2,pos(e)-L);
+ let bar=`<i class="bar ${k==='sale'?'sale':g}" style="left:${L}%;width:${W}%"></i>`;
+ if(k==='more')bar+=`<i class="bar more" style="left:${pos(e)}%;width:${pos('2027-02-28')-pos(e)}%;color:var(--gw)"></i>`;
+ if(k==='arrow')bar+=`<span class="arrow">→6/30</span>`;
+ if(cut)bar+=`<i class="cut" style="left:${pos(cut)}%" title="판매 마감 ${esc(cut)}"></i>`;
+ return `<div class="crow"><div class="nm">${esc(b)}<small>${esc(n)}</small></div><div class="lane">${grid}${bar}</div></div>`;}).join('');
+const cl=document.getElementById('cal');
+const tl=document.createElement('div');tl.className='today';tl.innerHTML='<b>12/9</b>';cl.appendChild(tl);
+const placeToday=()=>{const lane=cl.querySelector('.lane');if(!lane)return;const r=lane.getBoundingClientRect(),c=cl.getBoundingClientRect();tl.style.left=(r.left-c.left+r.width*pos('2026-12-09')/100)+'px';tl.style.top='0';};
+placeToday();const ro=new ResizeObserver(placeToday);ro.observe(cl);
+
+// 조식, 리프트, 키즈, 워터·웰니스, 아트·관광, 반려견, 셔틀  (1=yes, 2=객실 옵션만)
+const mx=[
+['pc','P1 한화 평창 · 스노우 플레이',[1,1,1,0,0,0,1]],
+['pc','P2 휘닉스 · 오픈 기념',[1,1,0,0,0,0,0]],
+['pc','P3 휘닉스 · NOL라이브',[0,1,0,0,0,0,0]],
+['pc','P4 모나용평 · 오픈특가',[0,1,0,0,0,0,0]],
+['pc','P5 모나용평 · 윈터 스키러브',[0,1,0,0,0,2,0]],
+['pc','P6 모나용평 · 맛있는여행',[1,0,0,0,0,0,0]],
+['pc','P7 X6+ 시즌권 객실쿠폰',[0,1,0,1,0,0,1]],
+['pc','P8 알펜시아 · SKI Holiday',[1,1,0,0,0,0,0]],
+['pc','P9 알펜시아 · 첫 눈놀이',[1,0,1,0,0,0,0]],
+['pc','P10 알펜시아 · 웰니스700',[1,0,0,1,0,0,0]],
+['pc','P11 켄싱턴 · 윈터 원더랜드',[0,0,1,1,0,0,0]],
+['gw','G1 비발디 · My First Winter',[1,1,1,1,1,0,0]],
+['gw','G2 비발디 · 윈터 갈라',[1,1,1,1,0,0,0]],
+['gw','G3 쏠비치 삼척 · SOL Winter',[1,0,1,1,1,0,0]],
+['gw','G4 쏠비치 양양 · Year And',[1,0,0,0,1,0,0]],
+['gw','G5 델피노 · ART TOGETHER',[1,0,0,1,1,0,0]],
+['gw','G6 소노 영동권 · Morning Deal',[1,0,0,1,0,0,0]],
+['gw','G7 오크밸리 · 뮤지엄산',[0,0,0,0,1,0,0]],
+['gw','G8 레고랜드 · 산타',[1,0,1,0,0,0,0]],
+['gw','G9 하이원 · 개장(비숙박)',[0,1,0,1,0,0,0]],
+['gw','G10 엘리시안 · NOL라이브',[0,1,0,0,0,0,0]]
+];
+document.getElementById('mx').innerHTML=mx.map(([g,n,v])=>`<tr class="${g==='gw'?'gwr':''}"><td><span class="grp" style="--c:var(--${g})"></span>${esc(n)}</td>${v.map(x=>`<td class="${x===1?'y':x===2?'p':''}" aria-label="${x===1?'포함':x===2?'객실 옵션':'없음'}"></td>`).join('')}</tr>`).join('');
+const tot=[0,1,2,3,4,5,6].map(i=>mx.filter(r=>r[2][i]===1).length);
+document.getElementById('mxf').innerHTML='<td>포함 건수 (21건 중)</td>'+tot.map((t,i)=>`<td${i===5?' style="color:var(--hot)"':''}>${t}${i===5?' (+옵션 1)':''}</td>`).join('');
+
+const lad=[
+['모나용평 오픈특가','pc',10,'회원가 별도'],['모나용평 시즌권 객실쿠폰','pc',10,''],['소노 Morning Deal','gw',10,'회원가'],
+['한화 평창 스노우 플레이','pc',14.3,''],['쏠비치 삼척 SOL Winter','gw',15.3,''],['쏠비치 양양 Year And','gw',15.9,''],
+['비발디 윈터 갈라','gw',18,'회원 전용'],['모나용평 맛있는여행','pc',18.4,''],['모나용평 윈터 스키러브','pc',21.4,''],['비발디 My First Winter','gw',23.5,'회원가']];
+document.getElementById('ladder').innerHTML=lad.map(([n,g,v,t])=>`<div class="lr"><span>${esc(n)}${t?` <span class="sn">${esc(t)}</span>`:''}</span><div class="tr"><i style="width:${v/25*100}%;background:var(--${g})"></i></div><span class="v">${v}만 원</span></div>`).join('');
+
+const L=(u,t,ok)=>`<a href="${esc(u)}">${esc(t)}</a>${ok?'':' <span class="sn">검색결과</span>'}`;
+const cases=[
+['P1','pc','한화리조트 평창 · 스노우 플레이 IN 평창','발표 11/30, 투숙 ~2/28','객실 + 조식 2인 + 택1(스노우빌리지/리프트 4h/렌털 4h). 2인 14.3만 원~, 최대 45% 할인, 휘닉스 무료 셔틀',[L('https://www.news1.kr/industry/hotel-tourism/6369900','뉴스1',1),L('https://www.geconomy.co.kr/news/article.html?no=326309','지이코노미',1),L('https://www.thefairnews.co.kr/news/articleView.html?idxno=95900','더페어',1)]],
+['P2','pc','휘닉스 평창 · 26/27 오픈 기념 패키지','판매 ~11/30(종료)','콘도 + 리프트 + 조식, 2인 가격으로 최대 4인',[L('https://lady.khan.co.kr/travel/article/202611200940001','레이디경향',1),L('https://www.kwnews.co.kr/article/20261120500427','강원일보',1),L('https://news.mtn.co.kr/article/2026112015220686877','MTN',1)]],
+['P3','pc','휘닉스 평창 · NOL라이브 PKG','판매 ~11/29(종료)','4·6시간 리프트권, 렌털, 객실 PKG. 가격 확인 불가',[L('https://nol.yanolja.com/leisure/10386489','NOL',1)]],
+['P4','pc','모나용평 · 오픈특가 PKG','투숙 11/22~12/16','객실 + 리프트 8h 2매, 10만 원~. 카드사 결제 시 부대시설 할인',[L('https://www.yongpyong.co.kr/kor/guide/package/read.do?packageId=MHP2702&packageCate1=','공식몰',1)]],
+['P5','pc','모나용평 · 윈터 스키러브','투숙 12/04~3/20','객실 + 리프트 6h 2매, 21.4만 원~(피크 최고 48.4만). 반려견 객실 선택 가능',[L('https://www.yongpyong.co.kr/kor/guide/package/read.do?packageId=MHP2645&packageCate1=','공식몰',1)]],
+['P6','pc','모나용평 · 맛있는여행','투숙 12/04~3/20','객실 + 조식 뷔페 2인, 18.4만 원~',[L('https://www.yongpyong.co.kr/kor/guide/package/read.do?packageId=MHP2643&packageCate1=','공식몰',1)]],
+['P7','pc','X6+ 시즌패스 + 객실쿠폰','시즌권 9/9~11/19, 쿠폰 ~2027-06-30','6개 스키장 통합권(NOL 단독), 자녀권 1매 무료. 모나용평 객실쿠폰 10만 원~',[L('https://www.yongpyong.co.kr/kor/guide/package/read.do?packageId=MHP2701&packageCate1=','공식몰',1),L('https://www.pressian.com/pages/articles/2026091119244367985','프레시안',1),L('https://economist.co.kr/article/view/ecn202609070052','이코노미스트',1)]],
+['P8','pc','알펜시아 · SKI Holiday','투숙 11/28~3/1','객실 + 조식 2인 + 리프트 반일권 2인. 가격 미공개(동적 요금)',[L('https://www.alpensia.com/Event-Package/PackageDtl.do?packageSeq=1471','공식',1),L('https://www.alpensia.com/Event-Package/PackageDtl.do?packageSeq=1477','공식',1)]],
+['P9','pc','알펜시아 · My first snow trip','판매 ~12/17, 투숙 12/04~2/28','객실 + 조식 2인 + 눈썰매 3회권 2인. 휴장 시 식음 바우처 3만 원',[L('https://www.alpensia.com/Event-Package/PackageDtl.do?packageSeq=1484','공식',1)]],
+['P10','pc','알펜시아 · 웰니스700 + 세미시즌룸','웰니스 ~2/28','웰니스 프로그램 택1. 세미시즌룸 3·5·7박 체류형 예고',[L('https://www.alpensia.com/Event-Package/PackageDtl.do?packageSeq=1489','공식',1),L('https://www.thefairnews.co.kr/news/articleView.html?idxno=93219','더페어',1),L('https://www.businessplus.kr/news/articleView.html?idxno=119365','비즈니스플러스',0)]],
+['P11','pc','켄싱턴호텔 평창 · 윈터 원더랜드','12/8 발표, ~2/28','호텔 내 눈썰매장 + 실내풀·사우나. 가격 미공개(전 시즌 14.99만 원~, 세금 포함)',[L('https://www.thepowernews.co.kr/view.php?ud=202612081023365306de3f0aa1be_7','더파워뉴스',1)]],
+['G1','gw','비발디파크 · My First Winter','판매 ~12/31, 투숙 12/13~2/21','객실 + 스노위랜드/리프트 5h + 조식 + 사우나 + 케이블카. 23.5만 원~(회원가)',[L('https://www.sonohotelsresorts.com/reserve/newAndHot/dtl?salesNo=293939','자사몰',1),L('https://economist.co.kr/article/view/ecn202611040060','이코노미스트',1)]],
+['G2','gw','비발디파크 · 회원전용 윈터 갈라','판매 ~11/30(종료), 투숙 ~2/28','1박 셀렉트·2박 올인, 초등 조식 무료. 18만 원~',[L('https://www.sonohotelsresorts.com/reserve/newAndHot/dtl?salesNo=294096','자사몰',1)]],
+['G3','gw','쏠비치 삼척 · SOL Winter','11/27~2/28','객실 + 조식/오션플레이 + 동물농장 또는 아트월드. 15.3만 원~',[L('https://www.sonohotelsresorts.com/reserve/package/dtl?salesNo=294588','자사몰 AF',1),L('https://www.sonohotelsresorts.com/reserve/package/dtl?salesNo=294589','자사몰 Art',1),L('https://news.mtn.co.kr/article/2026120215442799584','MTN',1)]],
+['G4','gw','쏠비치 양양 · Year And','판매 ~12/31, 투숙 ~2/28','객실 + 조식 + 박물관 + 제빵소 3만 원권. 15.9만 원~',[L('https://www.sonohotelsresorts.com/reserve/package/dtl?salesNo=294448','자사몰',0),L('https://news.mtn.co.kr/article/2026120215442799584','MTN',1)]],
+['G5','gw','델피노 · ART TOGETHER','1월 말 또는 2/28','3~4인 객실 + 조식/오션플레이 + 미디어아트. 가격 미공개',[L('https://news.mtn.co.kr/article/2026120215442799584','MTN',1)]],
+['G6','gw','소노 영동권 · Winter Morning Deal','판매 ~11/30(종료), 투숙 ~12/17','객실 + 조식(3인 무료) + 얼리·레이트 2h. 10만 원~(회원가)',[L('https://www.sonohotelsresorts.com/reserve/newAndHot/dtl?salesNo=294240','자사몰',1)]],
+['G7','gw','오크밸리 · 뮤지엄산 페스티브','12월 (크리스마스 연휴 제외)','객실 + 뮤지엄산 패스 + 이탈리안 코스 2인. 가격 미공개',[L('https://news.mtn.co.kr/article/2026120215442799584','MTN',1)]],
+['G8','gw','레고랜드 호텔 · 산타 패키지','12/18~20, 12/24~26','산타 객실 방문, 전원 조식. 가격 미공개',[L('https://biz.heraldcorp.com/article/10938128','헤럴드경제',1)]],
+['G9','gw','하이원 · 개장 프로모션(비숙박)','11/24~2월','리프트 종일권 2천 원(개장 주), 2030·수험생 1만 원·야간 무료',[L('https://news.mtn.co.kr/article/2026112015220686877','MTN',1)]],
+['G10','gw','엘리시안 강촌 · NOL라이브','판매 ~11/25(종료)','리프트·렌털 PKG, 패밀리 룸온리 특가. 개장일 1만 원',[L('https://nol.yanolja.com/leisure/10386007','NOL',1),L('https://news.mtn.co.kr/article/2026112712285238340','MTN',1)]]
+];
+document.getElementById('cases').innerHTML=cases.map(([no,g,n,p,b,ls])=>`<tr><td data-l="No." class="n"><span class="grp" style="--c:var(--${g})"></span>${no}</td><td data-l="프로모션">${esc(n)}</td><td data-l="기간">${esc(p)}</td><td data-l="혜택">${esc(b)}</td><td data-l="출처" class="l">${ls.join(' ')}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>

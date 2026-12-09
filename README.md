@@ -33,3 +33,12 @@
 
 - `november/index.html` — 자체 완결형 단일 파일 (인라인 SVG 차트, 라이트/다크 대응)
 - 생성: 분석 도구 저장소의 `src/build_november_page.py`
+
+## 강원 겨울 프로모션 동향 2026–27
+
+`winter-promo/` — 강원 리조트·호텔 21곳의 2026–27 겨울 숙박 패키지(평창권 11 · 강원 10)를
+판매·투숙 달력, 구성품 비교, 시작가, 출처 링크로 정리한 페이지 (2026-12-09 기준).
+공개 URL: <https://huiwon7.github.io/hotelaround-report/winter-promo/>
+
+- `winter-promo/index.html` — 자체 완결형 단일 파일 (HTML 막대 차트, 라이트/다크 대응)
+- 공식 상품 페이지·보도자료·언론 보도만 출처로 썼고, 내부 수치는 넣지 않았습니다. 끝에 호텔어라운드 평창 적용 아이디어(추론)를 붙였습니다.
